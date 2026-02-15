@@ -1,0 +1,88 @@
+SHORT NOTE: LIMITATIONS & FUTURE IMPROVEMENTS
+================================================
+
+This note accompanies the GCT Estimation project submission.
+
+
+LIMITATIONS
+-----------
+
+1. Heuristic-Based Ground Truth
+   The GCT labels used to train the model were derived from the accelerometer
+   signal itself, using peak detection and valley-based event identification
+   (Heel Strike / Toe Off). This is not a true ground truth — a force plate
+   or instrumented insole would provide exact contact timing. As a result,
+   the model is learning to replicate the heuristic, not absolute physical
+   ground contact time. Any systematic bias in the heuristic propagates into
+   the trained model.
+
+2. Limited Subject Pool
+   The dataset contains data from only 3 subjects. While each subject
+   contributed 9–10 walking trials (totaling ~30 recordings), the small
+   number of unique individuals means the model has limited exposure to
+   the natural variability in human gait — differences in stride length,
+   body weight, footwear, walking speed, and biomechanics.
+
+3. Random Split Instead of Inter-Subject Split
+   The current evaluation uses an 80/20 random split at the window level,
+   pooling all subjects together. This means the training and test sets
+   likely contain windows from the same subjects, leading to potential
+   data leakage. The reported R² of 0.335 may be optimistic because the
+   model has already "seen" each subject's gait pattern during training.
+
+4. Walking Only
+   The model was trained exclusively on steady-state walking trials.
+   It has no exposure to running, slow walking, stair climbing, or
+   transitions between activities. Applying it outside this context
+   would produce unreliable estimates.
+
+5. Forward-Only Filtering
+   Since the app runs in real-time, we use forward-only SOS filtering
+   (equivalent to scipy's sosfilt) rather than zero-phase filtering
+   (sosfiltfilt). This introduces a small phase delay in the filtered
+   signal compared to offline processing, which could slightly affect
+   the precision of event detection.
+
+
+IMPROVEMENTS IF MORE TIME WERE AVAILABLE
+-----------------------------------------
+
+1. Larger and More Diverse Dataset
+   Collecting data from 15–20 subjects with varied demographics (age,
+   height, weight, walking speed) would make the model more robust
+   and generalizable to new users.
+
+2. Leave-One-Subject-Out (LOSO) Cross-Validation
+   Instead of a random 80/20 split, training on (N-1) subjects and
+   testing on the held-out subject would eliminate data leakage entirely.
+   This is the gold-standard evaluation protocol in wearable sensing
+   research and would give a realistic measure of how well the model
+   generalizes to unseen individuals.
+
+3. Force Plate Validation
+   Collecting even a small set of recordings with simultaneous force plate
+   data would provide true GCT labels. This could be used to calibrate
+   the heuristic labels or to train a higher-accuracy model.
+
+4. Advanced Architectures
+   Exploring Transformer-based models or Temporal Convolutional Networks
+   (TCN) could better capture long-range gait cycle dependencies. An
+   attention mechanism could learn to focus on the most informative
+   parts of the acceleration window.
+
+5. Sensor Fusion
+   The current system uses only the accelerometer (3 axes + magnitude).
+   Adding gyroscope data (angular velocity) would provide 6-axis motion
+   information, enabling more precise event detection and reducing
+   sensitivity to phone orientation.
+
+6. On-Device Personalization
+   Implementing a lightweight fine-tuning mechanism that adapts the model
+   to a specific user's gait over the first few minutes of use could
+   significantly improve per-user accuracy without requiring retraining
+   from scratch.
+
+7. Multi-Activity Support
+   Training the model on running, slow walking, and mixed-activity data
+   would make it usable in more real-world scenarios beyond controlled
+   walking trials.

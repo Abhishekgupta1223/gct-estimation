@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Gait Logger — DARK theme colors (night mode)
+        These are the original app colors, preserved for dark mode.
+    -->
+
+    <!-- ── Surfaces ─────────────────────────────────────────────────── -->
+    <color name="background">#FF0F1318</color>
+    <color name="surface">#FF161B22</color>
+    <color name="surface_elevated">#FF1C2129</color>
+
+    <!-- ── Borders & Dividers ───────────────────────────────────────── -->
+    <color name="border_default">#FF2A3038</color>
+    <color name="border_recording">#FF3FB950</color>
+    <color name="divider">#FF1E242C</color>
+
+    <!-- ── Text Hierarchy ───────────────────────────────────────────── -->
+    <color name="text_primary">#FFECF2F8</color>
+    <color name="text_secondary">#FF8B949E</color>
+    <color name="text_tertiary">#FF525A65</color>
+    <color name="text_label">#FF6E7681</color>
+
+    <!-- ── Primary Accent — Scientific Blue ─────────────────────────── -->
+    <color name="accent_primary">#FF539BF5</color>
+
+    <!-- ── State Colors ─────────────────────────────────────────────── -->
+    <color name="state_idle">#FF525A65</color>
+    <color name="state_recording">#FF3FB950</color>
+    <color name="state_completed">#FF2EA043</color>
+    <color name="state_incomplete">#FFDB8B2A</color>
+    <color name="state_countdown">#FF79C0FF</color>
+
+    <!-- ── Activity Accents ─────────────────────────────────────────── -->
+    <color name="accent_walking">#FF2EA043</color>
+    <color name="accent_running">#FFDB8B2A</color>
+    <color name="accent_free">#FF8B5CF6</color>
+
+    <!-- ── Mode Card Colors ─────────────────────────────────────────── -->
+    <color name="mode_card_bg">#FF1C2129</color>
+    <color name="mode_card_selected_walking">#FF1A2E1A</color>
+    <color name="mode_card_selected_running">#FF2E2518</color>
+    <color name="mode_card_selected_free">#FF1E1A2E</color>
+    <color name="mode_card_stroke">#FF2A3038</color>
+    <color name="mode_card_text">#FF8B949E</color>
+    <color name="mode_card_text_selected">#FFECF2F8</color>
+
+    <!-- ── Primary Action Button ────────────────────────────────────── -->
+    <color name="btn_start">#FF238636</color>
+    <color name="btn_start_pressed">#FF2EA043</color>
+    <color name="btn_stop">#FFCF3B36</color>
+    <color name="btn_stop_pressed">#FFE5534B</color>
+    <color name="btn_emergency">#FF8B2A2A</color>
+
+    <!-- ── Stat Value Colors ────────────────────────────────────────── -->
+    <color name="stat_timer">#FF79C0FF</color>
+    <color name="stat_samples">#FFBC8CFF</color>
+    <color name="stat_rate">#FF7EE787</color>
+    <color name="stat_steps">#FFFFA657</color>
+
+    <!-- ── Session Summary ──────────────────────────────────────────── -->
+    <color name="session_success">#FF2EA043</color>
+    <color name="session_card_bg">#FF1A2332</color>
+
+    <!-- ── Subject/Session Badges ───────────────────────────────────── -->
+    <color name="badge_subject">#FF539BF5</color>
+    <color name="badge_session">#FF8B949E</color>
+
+    <!-- ── Countdown Overlay ────────────────────────────────────────── -->
+    <color name="countdown_overlay_bg">#CC0F1318</color>
+    <color name="countdown_text">#FFFFFFFF</color>
+
+    <!-- ── Nav Drawer ───────────────────────────────────────────────── -->
+    <color name="nav_bg">#FF0F1318</color>
+    <color name="nav_header_bg">#FF161B22</color>
+    <color name="nav_item_text">#FFECF2F8</color>
+    <color name="nav_item_icon">#FF8B949E</color>
+    <color name="nav_item_selected_bg">#FF1C2129</color>
+
+    <!-- ── Material 3 Tokens ────────────────────────────────────────── -->
+    <color name="md_theme_primary">#FF539BF5</color>
+    <color name="md_theme_onPrimary">#FF0F1318</color>
+    <color name="md_theme_primaryContainer">#FF2A5EA8</color>
+    <color name="md_theme_background">#FF0F1318</color>
+    <color name="md_theme_surface">#FF161B22</color>
+    <color name="md_theme_onSurface">#FFECF2F8</color>
+
+    <!-- ── Launcher ─────────────────────────────────────────────────── -->
+    <color name="ic_launcher_background">#FF0F1318</color>
+</resources>

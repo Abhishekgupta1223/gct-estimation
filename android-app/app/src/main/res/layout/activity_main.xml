@@ -1,0 +1,1070 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Gait Logger — Main Screen with Navigation Drawer
+    Flow: Select Mode → Countdown 3-2-1 → Record (countdown) → Auto-stop → Summary
+-->
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".MainActivity">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         MAIN CONTENT (wrapped in FrameLayout for overlay support)
+    ═══════════════════════════════════════════════════════════════ -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@color/background">
+
+            <!-- Toolbar with hamburger ☰ -->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@color/background"
+                app:title="@string/app_title"
+                app:titleTextColor="@color/text_primary"
+                app:subtitleTextColor="@color/text_secondary"
+                app:navigationIconTint="@color/text_secondary" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:overScrollMode="never">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:animateLayoutChanges="true"
+                    android:paddingHorizontal="20dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- Subtitle -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_subtitle"
+                        android:textSize="9sp"
+                        android:textColor="@color/text_tertiary"
+                        android:gravity="center"
+                        android:letterSpacing="0.12"
+                        android:textAllCaps="true" />
+
+                    <!-- ═══════════════════════════════════════════════════════
+                         INSTRUMENT PANEL CARD
+                    ═══════════════════════════════════════════════════════ -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/instrumentCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        app:cardBackgroundColor="@color/surface_elevated"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="6dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/border_default">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <!-- State Badge -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:id="@+id/statusDot"
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_marginEnd="10dp" />
+
+                                <TextView
+                                    android:id="@+id/tvState"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/state_idle"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/state_idle"
+                                    android:letterSpacing="0.15" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/divider"
+                                android:layout_marginTop="12dp" />
+
+                            <!-- Primary Stats: Timer + Samples -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:baselineAligned="false"
+                                android:layout_marginTop="16dp">
+
+                                <!-- Timer -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/label_time"
+                                        android:textSize="8sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvTimer"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/value_timer_zero"
+                                        android:textSize="34sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/stat_timer"
+                                        android:fontFamily="monospace"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/divider" />
+
+                                <!-- Samples -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/label_samples"
+                                        android:textSize="8sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvSampleCount"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/value_samples_zero"
+                                        android:textSize="34sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/stat_samples"
+                                        android:fontFamily="monospace"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/divider" />
+
+                                <!-- Steps -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/label_steps"
+                                        android:textSize="8sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvStepCount"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/value_steps_zero"
+                                        android:textSize="34sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/stat_steps"
+                                        android:fontFamily="monospace"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/divider"
+                                android:layout_marginTop="12dp" />
+
+                            <!-- Secondary Stats: Rate + Activity -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:baselineAligned="false"
+                                android:layout_marginTop="10dp">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/label_rate"
+                                        android:textSize="8sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvSamplingRate"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/value_activity_none"
+                                        android:textSize="17sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/stat_rate"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/divider" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/label_activity"
+                                        android:textSize="8sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal"
+                                        android:gravity="center_vertical"
+                                        android:layout_marginTop="4dp">
+                                        <ImageView
+                                            android:id="@+id/ivActivityIcon"
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:layout_marginEnd="6dp"
+                                            android:visibility="gone"
+                                            android:importantForAccessibility="no" />
+                                        <TextView
+                                            android:id="@+id/tvActivityLabel"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="@string/value_activity_none"
+                                            android:textSize="17sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/text_secondary" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/divider"
+                                android:layout_marginTop="10dp" />
+
+                            <!-- Tertiary: Subject + Session -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:baselineAligned="false"
+                                android:layout_marginTop="10dp">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/label_subject"
+                                        android:textSize="8sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvSubject"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/value_no_subject"
+                                        android:textSize="17sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/badge_subject"
+                                        android:fontFamily="monospace"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/divider" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/label_session"
+                                        android:textSize="8sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvSession"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/value_activity_none"
+                                        android:textSize="17sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/badge_session"
+                                        android:fontFamily="monospace"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- GCT Toggle Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnToggleGct"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="8dp"
+                        android:text="Test GCT"
+                        android:textSize="10sp"
+                        android:textColor="@color/accent_walking"
+                        app:strokeColor="@color/accent_walking"
+                        app:cornerRadius="8dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:icon="@drawable/ic_walking" 
+                        app:iconSize="12dp"
+                        app:iconTint="@color/accent_walking" />
+
+                    <!-- ═══════════════════════════════════════════════════════
+                         GCT ESTIMATION CARD — Real-time ML predictions
+                    ═══════════════════════════════════════════════════════ -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/gctCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="@color/surface_elevated"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/accent_walking">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <!-- Header -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="GCT ESTIMATION"
+                                    android:textSize="9sp"
+                                    android:textColor="@color/accent_walking"
+                                    android:textStyle="bold"
+                                    android:letterSpacing="0.2" />
+                                <TextView
+                                    android:id="@+id/tvGctWindowCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="W: 0"
+                                    android:textSize="8sp"
+                                    android:textColor="@color/text_tertiary"
+                                    android:fontFamily="monospace" />
+                            </LinearLayout>
+
+                            <!-- Pipeline Status -->
+                            <TextView
+                                android:id="@+id/tvGctStatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Calibrating… stand still"
+                                android:textSize="11sp"
+                                android:textColor="@color/accent_walking"
+                                android:textStyle="italic"
+                                android:gravity="center"
+                                android:layout_marginTop="6dp"
+                                android:visibility="visible" />
+
+                            <!-- GCT Values Row -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:baselineAligned="false"
+                                android:layout_marginTop="10dp">
+
+                                <!-- Smoothed GCT (primary) -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="GCT (SMOOTHED)"
+                                        android:textSize="7sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvGctSmoothed"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="— ms"
+                                        android:textSize="30sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/accent_walking"
+                                        android:fontFamily="monospace"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/divider" />
+
+                                <!-- Raw GCT (secondary) -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="GCT (RAW)"
+                                        android:textSize="7sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvGctRaw"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="— ms"
+                                        android:textSize="20sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/text_secondary"
+                                        android:fontFamily="monospace"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/divider" />
+
+                                <!-- Inference Latency -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical"
+                                    android:gravity="center">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="LATENCY"
+                                        android:textSize="7sp"
+                                        android:textColor="@color/text_label"
+                                        android:letterSpacing="0.15" />
+                                    <TextView
+                                        android:id="@+id/tvGctLatency"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="— ms"
+                                        android:textSize="20sp"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/text_tertiary"
+                                        android:fontFamily="monospace"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- GCT Sparkline Chart -->
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/divider"
+                                android:layout_marginTop="8dp" />
+
+                            <com.gctestimation.accelrecorder.gct.GctChartView
+                                android:id="@+id/gctChart"
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:layout_marginTop="4dp" />
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- ═══════════════════════════════════════════════════════
+                         MODE SELECTOR — 3 cards with icons + duration
+                    ═══════════════════════════════════════════════════════ -->
+                    <TextView
+                        android:id="@+id/tvModeHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mode_select_hint"
+                        android:textSize="9sp"
+                        android:textColor="@color/text_label"
+                        android:letterSpacing="0.15"
+                        android:gravity="center"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:baselineAligned="false">
+
+                        <!-- Walking Mode Card -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardModeWalking"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardBackgroundColor="@color/mode_card_bg"
+                            app:cardCornerRadius="@dimen/mode_card_corner"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="@dimen/mode_card_stroke"
+                            app:strokeColor="@color/mode_card_stroke">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:padding="14dp">
+                                <ImageView
+                                    android:id="@+id/ivModeWalking"
+                                    android:layout_width="@dimen/mode_card_icon_size"
+                                    android:layout_height="@dimen/mode_card_icon_size"
+                                    android:src="@drawable/ic_walking"
+                                    app:tint="@color/mode_card_text"
+                                    android:importantForAccessibility="no" />
+                                <TextView
+                                    android:id="@+id/tvModeWalking"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/mode_walking"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/mode_card_text"
+                                    android:layout_marginTop="6dp" />
+                                <TextView
+                                    android:id="@+id/tvModeWalkingDuration"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="60s"
+                                    android:textSize="9sp"
+                                    android:textColor="@color/text_tertiary"
+                                    android:layout_marginTop="2dp" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Running Mode Card -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardModeRunning"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="6dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardBackgroundColor="@color/mode_card_bg"
+                            app:cardCornerRadius="@dimen/mode_card_corner"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="@dimen/mode_card_stroke"
+                            app:strokeColor="@color/mode_card_stroke">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:padding="14dp">
+                                <ImageView
+                                    android:id="@+id/ivModeRunning"
+                                    android:layout_width="@dimen/mode_card_icon_size"
+                                    android:layout_height="@dimen/mode_card_icon_size"
+                                    android:src="@drawable/ic_running"
+                                    app:tint="@color/mode_card_text"
+                                    android:importantForAccessibility="no" />
+                                <TextView
+                                    android:id="@+id/tvModeRunning"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/mode_running"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/mode_card_text"
+                                    android:layout_marginTop="6dp" />
+                                <TextView
+                                    android:id="@+id/tvModeRunningDuration"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="45s"
+                                    android:textSize="9sp"
+                                    android:textColor="@color/text_tertiary"
+                                    android:layout_marginTop="2dp" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Free Walk Mode Card -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardModeFree"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardBackgroundColor="@color/mode_card_bg"
+                            app:cardCornerRadius="@dimen/mode_card_corner"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="@dimen/mode_card_stroke"
+                            app:strokeColor="@color/mode_card_stroke">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:padding="14dp">
+                                <ImageView
+                                    android:id="@+id/ivModeFree"
+                                    android:layout_width="@dimen/mode_card_icon_size"
+                                    android:layout_height="@dimen/mode_card_icon_size"
+                                    android:src="@drawable/ic_free_walk"
+                                    app:tint="@color/mode_card_text"
+                                    android:importantForAccessibility="no" />
+                                <TextView
+                                    android:id="@+id/tvModeFree"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/mode_free"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/mode_card_text"
+                                    android:layout_marginTop="6dp" />
+                                <TextView
+                                    android:id="@+id/tvModeFreeDuration"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="90s"
+                                    android:textSize="9sp"
+                                    android:textColor="@color/text_tertiary"
+                                    android:layout_marginTop="2dp" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+
+                    <!-- ═══════════════════════════════════════════════════════
+                         START RECORDING BUTTON
+                    ═══════════════════════════════════════════════════════ -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStartRecording"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:text="@string/action_start"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="false"
+                        android:enabled="false"
+                        android:layout_marginTop="16dp"
+                        app:backgroundTint="@color/btn_start"
+                        app:cornerRadius="16dp"
+                        app:rippleColor="@color/btn_start_pressed" />
+
+                    <!-- ═══════════════════════════════════════════════════════
+                         EMERGENCY STOP BUTTON (hidden unless recording)
+                    ═══════════════════════════════════════════════════════ -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEmergencyStop"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="@string/action_emergency_stop"
+                        android:textSize="13sp"
+                        android:textAllCaps="false"
+                        android:visibility="gone"
+                        android:layout_marginTop="8dp"
+                        app:strokeColor="@color/btn_stop"
+                        app:cornerRadius="12dp"
+                        android:textColor="@color/btn_stop" />
+
+                    <!-- ═══════════════════════════════════════════════════════
+                         SESSION SUMMARY — shown after stopping
+                    ═══════════════════════════════════════════════════════ -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/sessionSummaryCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="@color/session_card_bg"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/accent_walking">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:id="@+id/tvSessionTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/session_title"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/session_success"
+                                android:layout_marginBottom="12dp" />
+
+                            <!-- Subject -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="4dp">
+                                <TextView
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/session_subject_label"
+                                    android:textSize="10sp"
+                                    android:textColor="@color/text_label"
+                                    android:letterSpacing="0.1" />
+                                <TextView
+                                    android:id="@+id/tvSessionSubject"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/badge_subject"
+                                    android:fontFamily="monospace" />
+                            </LinearLayout>
+
+                            <!-- Session -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="4dp">
+                                <TextView
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/session_session_label"
+                                    android:textSize="10sp"
+                                    android:textColor="@color/text_label"
+                                    android:letterSpacing="0.1" />
+                                <TextView
+                                    android:id="@+id/tvSessionSession"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/text_primary"
+                                    android:fontFamily="monospace" />
+                            </LinearLayout>
+
+                            <!-- File -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="4dp">
+                                <TextView
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/session_file_label"
+                                    android:textSize="10sp"
+                                    android:textColor="@color/text_label"
+                                    android:letterSpacing="0.1" />
+                                <TextView
+                                    android:id="@+id/tvSessionFile"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/accent_primary"
+                                    android:fontFamily="monospace" />
+                            </LinearLayout>
+
+                            <!-- Activity -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="4dp">
+                                <TextView
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/session_activity_label"
+                                    android:textSize="10sp"
+                                    android:textColor="@color/text_label"
+                                    android:letterSpacing="0.1" />
+                                <TextView
+                                    android:id="@+id/tvSessionActivity"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/text_primary" />
+                            </LinearLayout>
+
+                            <!-- Duration -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="4dp">
+                                <TextView
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/session_duration_label"
+                                    android:textSize="10sp"
+                                    android:textColor="@color/text_label"
+                                    android:letterSpacing="0.1" />
+                                <TextView
+                                    android:id="@+id/tvSessionDuration"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/text_primary"
+                                    android:fontFamily="monospace" />
+                            </LinearLayout>
+
+                            <!-- Samples -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="4dp">
+                                <TextView
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/session_samples_label"
+                                    android:textSize="10sp"
+                                    android:textColor="@color/text_label"
+                                    android:letterSpacing="0.1" />
+                                <TextView
+                                    android:id="@+id/tvSessionSamples"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/text_primary"
+                                    android:fontFamily="monospace" />
+                            </LinearLayout>
+
+                            <!-- Steps -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+                                <TextView
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/session_steps_label"
+                                    android:textSize="10sp"
+                                    android:textColor="@color/text_label"
+                                    android:letterSpacing="0.1" />
+                                <TextView
+                                    android:id="@+id/tvSessionSteps"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/stat_steps"
+                                    android:fontFamily="monospace" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- ═══════════════════════════════════════════════════════
+                         LAST SAVED FILE CARD
+                    ═══════════════════════════════════════════════════════ -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/fileInfoCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:cardBackgroundColor="@color/surface_elevated"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/border_default">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/file_card_title"
+                                android:textSize="8sp"
+                                android:textColor="@color/text_label"
+                                android:letterSpacing="0.15" />
+                            <TextView
+                                android:id="@+id/tvFileName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/file_none"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/accent_primary"
+                                android:fontFamily="monospace"
+                                android:layout_marginTop="6dp" />
+                            <TextView
+                                android:id="@+id/tvFileLocation"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="10sp"
+                                android:textColor="@color/text_tertiary"
+                                android:fontFamily="monospace"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Footer -->
+                    <TextView
+                        android:id="@+id/tvSensorInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sensor_info_placeholder"
+                        android:textSize="9sp"
+                        android:textColor="@color/text_tertiary"
+                        android:gravity="center"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="16dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/hint_text"
+                        android:textSize="10sp"
+                        android:textColor="@color/text_tertiary"
+                        android:gravity="center"
+                        android:lineSpacingMultiplier="1.3"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="8dp" />
+
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             COUNTDOWN OVERLAY (shown during 3-2-1 countdown)
+        ═══════════════════════════════════════════════════════════════ -->
+        <FrameLayout
+            android:id="@+id/countdownOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/countdown_overlay_bg"
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/tvCountdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="3"
+                android:textSize="@dimen/countdown_text_size"
+                android:textStyle="bold"
+                android:textColor="@color/countdown_text"
+                android:fontFamily="monospace" />
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         NAVIGATION DRAWER
+    ═══════════════════════════════════════════════════════════════ -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navView"
+        android:layout_width="@dimen/nav_drawer_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/nav_bg"
+        android:fitsSystemWindows="true"
+        app:headerLayout="@layout/nav_header"
+        app:menu="@menu/nav_menu"
+        app:itemTextColor="@color/nav_item_text"
+        app:itemIconTint="@color/nav_item_icon" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

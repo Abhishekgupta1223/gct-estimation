@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── App Identity ─────────────────────────────────────────────── -->
+    <string name="app_name">Gait Logger</string>
+    <string name="app_title">Gait Logger</string>
+    <string name="app_subtitle">Accelerometer Data Recorder for Gait Analysis</string>
+    <string name="app_version">2.1</string>
+
+    <!-- ── Navigation Drawer ────────────────────────────────────────── -->
+    <string name="nav_header_version">v2.1</string>
+    <string name="nav_recordings">Recordings</string>
+    <string name="nav_subjects">Subjects</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_theme_toggle">Toggle Theme</string>
+    <string name="nav_about">About</string>
+    <string name="nav_replay">CSV Replay</string>
+    <string name="nav_open">Open navigation drawer</string>
+    <string name="nav_close">Close navigation drawer</string>
+
+    <!-- ── Instrument Panel: State Text ─────────────────────────────── -->
+    <string name="state_idle">IDLE</string>
+    <string name="state_countdown">GET READY</string>
+    <string name="state_recording_walking">RECORDING — WALKING</string>
+    <string name="state_recording_running">RECORDING — RUNNING</string>
+    <string name="state_recording_free">RECORDING — FREE WALK</string>
+    <string name="state_completed">COMPLETED</string>
+    <string name="state_incomplete">INCOMPLETE</string>
+
+    <!-- ── Instrument Panel: Stat Labels ────────────────────────────── -->
+    <string name="label_time">RECORDING TIME</string>
+    <string name="label_samples">SAMPLES</string>
+    <string name="label_rate">SAMPLING RATE</string>
+    <string name="label_activity">ACTIVITY</string>
+    <string name="label_subject">SUBJECT</string>
+    <string name="label_session">SESSION</string>
+    <string name="label_steps">STEPS</string>
+
+    <!-- ── Instrument Panel: Default Values ─────────────────────────── -->
+    <string name="value_timer_zero">00:00</string>
+    <string name="value_samples_zero">0</string>
+    <string name="value_steps_zero">0</string>
+    <string name="value_steps_na">N/A</string>
+    <string name="value_activity_none">—</string>
+    <string name="value_rate_format">~%.0f Hz</string>
+    <string name="value_samples_format">%,d</string>
+    <string name="value_no_subject">—</string>
+    <string name="value_next_session">Next: %s</string>
+
+    <!-- ── Mode Selector ────────────────────────────────────────────── -->
+    <string name="mode_walking">Walking</string>
+    <string name="mode_running">Running</string>
+    <string name="mode_free">Free Walk</string>
+    <string name="mode_select_hint">SELECT RECORDING MODE</string>
+    <string name="mode_duration_format">%ds</string>
+
+    <!-- ── Primary Action Buttons ────────────────────────────────────── -->
+    <string name="action_start">▶  Start Recording</string>
+    <string name="action_stop">Stop Recording</string>
+    <string name="action_emergency_stop">⏹  Stop Recording (Emergency)</string>
+
+    <!-- ── Countdown Overlay ──────────────────────────────────────────── -->
+    <string name="countdown_go">GO!</string>
+
+    <!-- ── Session Summary ──────────────────────────────────────────── -->
+    <string name="session_title">✓  Session Saved</string>
+    <string name="session_title_incomplete">⚠  Recording Incomplete</string>
+    <string name="session_subject_label">SUBJECT</string>
+    <string name="session_session_label">SESSION</string>
+    <string name="session_file_label">FILE</string>
+    <string name="session_activity_label">ACTIVITY</string>
+    <string name="session_duration_label">DURATION</string>
+    <string name="session_samples_label">SAMPLES</string>
+    <string name="session_steps_label">STEPS</string>
+
+    <!-- ── Last Saved File Card ─────────────────────────────────────── -->
+    <string name="file_card_title">LAST SAVED FILE</string>
+    <string name="file_none">No recordings yet</string>
+    <string name="file_location_format">%s</string>
+
+    <!-- ── Sensor Info ──────────────────────────────────────────────── -->
+    <string name="sensor_info_format">Sensor: ±%.1f m/s²  ·  Res: %.4f m/s²  ·  Max: ~%.0f Hz</string>
+    <string name="sensor_info_placeholder">Sensor info loading…</string>
+
+    <!-- ── Footer Hint ──────────────────────────────────────────────── -->
+    <string name="hint_text">Place phone in pocket or hold steadily during recording.\nCSV saved to app storage — accessible via USB or file manager.</string>
+
+    <!-- ── Subjects Screen ──────────────────────────────────────────── -->
+    <string name="subjects_title">Subjects</string>
+    <string name="subjects_empty">No subjects yet. Tap + to add one.</string>
+    <string name="subjects_add_title">Add Subject</string>
+    <string name="subjects_add_hint">Subject ID (e.g., S01)</string>
+    <string name="subjects_sessions_format">%d sessions</string>
+    <string name="subjects_active">ACTIVE</string>
+    <string name="subjects_delete_title">Delete Subject</string>
+    <string name="subjects_delete_message">Delete %s and reset its session counter?</string>
+    <string name="subjects_no_active">No subject selected\nGo to Subjects to add one</string>
+
+    <!-- ── Recordings Screen ────────────────────────────────────────── -->
+    <string name="recordings_title">Recordings</string>
+    <string name="recordings_empty">No recordings yet.</string>
+    <string name="recordings_delete_title">Delete Recording</string>
+    <string name="recordings_delete_message">Delete %s?</string>
+
+    <!-- ── Settings Screen ──────────────────────────────────────────── -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_sampling_title">SAMPLING</string>
+    <string name="settings_sampling_rate">Target sampling rate: ~125 Hz (8000 μs period)</string>
+    <string name="settings_storage_title">STORAGE</string>
+    <string name="settings_storage_location">Files saved to app-specific external storage</string>
+    <string name="settings_csv_title">CSV FORMAT</string>
+    <string name="settings_csv_format">timestamp_ms, ax, ay, az</string>
+    <string name="settings_reset_sessions">Reset All Session Counters</string>
+    <string name="settings_reset_confirm_title">Reset Sessions</string>
+    <string name="settings_reset_confirm_message">Reset all session counters to T01 for all subjects?</string>
+    <string name="settings_reset_done">Session counters reset</string>
+
+    <string name="settings_durations_title">RECORDING DURATIONS</string>
+    <string name="settings_duration_walking">Walking (seconds)</string>
+    <string name="settings_duration_running">Running (seconds)</string>
+    <string name="settings_duration_free_walk">Free Walk (seconds)</string>
+
+    <string name="settings_feedback_title">COMPLETION FEEDBACK</string>
+    <string name="settings_vibrate_on_finish">Vibrate on finish</string>
+    <string name="settings_beep_on_finish">Beep on finish</string>
+
+    <!-- ── About Screen ─────────────────────────────────────────────── -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version 2.1</string>
+    <string name="about_description">Gait Logger — Research-grade accelerometer data recorder for gait analysis.\n\nDesigned for biomechanics research, sports science, and ML dataset collection.\n\nCSV format: timestamp_ms, ax, ay, az</string>
+
+    <!-- ── General ──────────────────────────────────────────────────── -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="delete">Delete</string>
+</resources>

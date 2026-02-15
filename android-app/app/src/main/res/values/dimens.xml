@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── Instrument Card ──────────────────────────────────────────── -->
+    <dimen name="card_stroke_idle">1dp</dimen>
+    <dimen name="card_stroke_recording">2dp</dimen>
+
+    <!-- ── Mode Cards ───────────────────────────────────────────────── -->
+    <dimen name="mode_card_corner">16dp</dimen>
+    <dimen name="mode_card_icon_size">32dp</dimen>
+    <dimen name="mode_card_stroke">1dp</dimen>
+
+    <!-- ── Nav Drawer ───────────────────────────────────────────────── -->
+    <dimen name="nav_drawer_width">280dp</dimen>
+    <dimen name="nav_header_height">140dp</dimen>
+
+    <!-- ── List Items ───────────────────────────────────────────────── -->
+    <dimen name="list_item_padding">16dp</dimen>
+    <dimen name="list_icon_size">20dp</dimen>
+
+    <!-- ── Countdown Overlay ────────────────────────────────────────── -->
+    <dimen name="countdown_text_size">120sp</dimen>
+</resources>

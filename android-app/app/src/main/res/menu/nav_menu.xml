@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_recordings"
+            android:icon="@drawable/ic_menu_recordings"
+            android:title="@string/nav_recordings" />
+        <item
+            android:id="@+id/nav_subjects"
+            android:icon="@drawable/ic_menu_subjects"
+            android:title="@string/nav_subjects" />
+        <item
+            android:id="@+id/nav_replay"
+            android:icon="@drawable/ic_menu_replay"
+            android:title="@string/nav_replay" />
+    </group>
+    <group android:id="@+id/nav_group_bottom">
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@drawable/ic_menu_settings"
+            android:title="@string/nav_settings" />
+        <item
+            android:id="@+id/nav_about"
+            android:icon="@drawable/ic_menu_about"
+            android:title="@string/nav_about" />
+    </group>
+</menu>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Vibration for recording completion feedback -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Step counter requires ACTIVITY_RECOGNITION on Android 10+ -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- Declare that this app uses the accelerometer sensor -->
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="true" />
+
+    <!-- Step counter sensor — optional so step-less devices still work -->
+    <uses-feature
+        android:name="android.hardware.sensor.stepcounter"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GaitLogger"
+        tools:targetApi="34">
+
+        <!-- Main screen -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Sub-screens -->
+        <activity
+            android:name=".SubjectsActivity"
+            android:theme="@style/Theme.GaitLogger.Secondary"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".RecordingsActivity"
+            android:theme="@style/Theme.GaitLogger.Secondary"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SettingsActivity"
+            android:theme="@style/Theme.GaitLogger.Secondary"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".AboutActivity"
+            android:theme="@style/Theme.GaitLogger.Secondary"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".CsvReplayActivity"
+            android:theme="@style/Theme.GaitLogger.Secondary"
+            android:screenOrientation="portrait" />
+
+        <!-- FileProvider for sharing CSV files -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

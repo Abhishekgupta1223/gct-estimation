@@ -1,0 +1,84 @@
+{
+    "project": "GCT Estimation Pipeline v3",
+    "random_seed": 42,
+    "paths": {
+        "raw_dir": "recording_outputs/raw_V1",
+        "metadata_csv": "recording_outputs/gait_metadata_V2.csv",
+        "output_dir": "output_v3"
+    },
+    "signal": {
+        "target_fs_hz": 125,
+        "highpass_cutoff_hz": 0.3,
+        "bandpass_low_hz": 0.5,
+        "bandpass_high_hz": 20.0,
+        "filter_order": 4,
+        "spike_threshold_g": 8.0,
+        "flatline_min_samples": 50,
+        "min_duration_s": 15.0,
+        "max_gap_factor": 3.0
+    },
+    "gait_events": {
+        "step_peak_signal": "magnitude",
+        "min_step_interval_s": 0.35,
+        "max_step_interval_s": 1.5,
+        "prominence_method": "median",
+        "prominence_factor": 0.4,
+        "hs_search_fraction": 0.5,
+        "to_search_fraction": 0.5,
+        "gct_min_ms": 200,
+        "gct_max_ms": 600,
+        "gct_outlier_iqr_factor": 2.0
+    },
+    "windowing": {
+        "window_size_samples": 250,
+        "stride_samples": 125,
+        "channels": [
+            "ax",
+            "ay",
+            "az",
+            "mag"
+        ],
+        "min_valid_ratio": 0.95
+    },
+    "splitting": {
+        "test_size": 0.2,
+        "random_state": 42,
+        "shuffle": true
+    },
+    "normalization": {
+        "method": "zscore",
+        "per_channel": true,
+        "clip_std": 5.0
+    },
+    "features": {
+        "time_domain": [
+            "mean",
+            "std",
+            "rms",
+            "min",
+            "max",
+            "p2p",
+            "iqr",
+            "skew",
+            "kurtosis",
+            "zcr"
+        ],
+        "freq_domain": [
+            "dom_freq",
+            "spectral_centroid",
+            "band_power"
+        ],
+        "gait_features": [
+            "energy",
+            "entropy"
+        ]
+    },
+    "training": {
+        "epochs": 200,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "weight_decay": 1e-4,
+        "patience": 30,
+        "scheduler": "cosine"
+    }
+}
